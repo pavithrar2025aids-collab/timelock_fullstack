@@ -11,7 +11,7 @@ function Register() {
   function onSubmit(data) {
     console.log(data);
     alert("Registration successfull")
-    navigate("/",{
+    navigate("/login",{
       state:data
     })
   }
@@ -29,7 +29,6 @@ function Register() {
           <p>{errors.password?.message}</p>
           <button type="submit">Register</button>
         </form>
-          <p>Already have an account? <Link to="/">Login</Link></p>
       </div>
     </div>
   );
