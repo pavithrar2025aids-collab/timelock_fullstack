@@ -1,14 +1,14 @@
-const express=require("express")
-const cors=require("cors")
-const app=express()
+const express = require("express")
+const cors= require("cors")
+const connectDB=require("./config/db")
+const dotenv=require("dotenv")
+const userRoutes=require("./routes/userRoutes")
+dotenv.config()
+connectDB()
+const app =express()
 app.use(cors())
 app.use(express.json())
-app.get("/api/get",(req,res)=>{
-    res.status(200).json({
-        success:true,
-        message:"success"
-    })
-})
+app.use("/api/user",userRoutes)
 app.listen(5000,()=>{
-    console.log("server running on portal 5000")
+    console.log("server is running on portal 5000")
 })

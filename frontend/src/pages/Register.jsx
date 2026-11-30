@@ -1,20 +1,24 @@
 
-import { Link } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { registerschema } from "../components/FormSchema/registerschema";
 import { useNavigate } from "react-router-dom";
+import API from "../components/api";
 function Register() {
-  const navigate =useNavigate();
-  const {register,handleSubmit,formState:{ errors }} = useForm({ resolver : zodResolver(registerschema)
+  const navigate = useNavigate();
+  const {register,handleSubmit, formState: { errors }} = useForm({ resolver: zodResolver(registerschema)
   });
-  function onSubmit(data) {
-    console.log(data);
-    alert("Registration successfull")
-    navigate("/login",{
-      state:data
-    })
+    const onSubmit=async(data)=> {
+    try{
+      const response=await API.post("/api/user/register", data)
+      if(response.data.success===true){
+      alert("registration success")
+      navigate("/login")
+      }
+    }catch(error){
+    console.log(error.response.data)
   }
+}
   return (
     <div className="login-container">
       <div className="login-box">
