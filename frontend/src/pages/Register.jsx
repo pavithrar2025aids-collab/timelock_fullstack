@@ -1,19 +1,22 @@
 
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { registerschema } from "../components/FormSchema/registerschema";
+import { registerschema } from "../components/formschema/registerschema";
 import { useNavigate } from "react-router-dom";
 import API from "../components/api";
 function Register() {
   const navigate = useNavigate();
   const {register,handleSubmit, formState: { errors }} = useForm({ resolver: zodResolver(registerschema)
-  });
+     });
     const onSubmit=async(data)=> {
+      console.log(data)
     try{
-      const response=await API.post("/api/user/register", data)
+      const response=await API.post("/api/user/register", data);
       if(response.data.success===true){
       alert("registration success")
       navigate("/login")
+      }else{
+        console.log(response)
       }
     }catch(error){
     console.log(error.response.data)
@@ -25,7 +28,7 @@ function Register() {
         <h1>TIMELOCK</h1>
         <p>Create your account</p>
         <form onSubmit={handleSubmit(onSubmit)}>
-         <input type="name" placeholder="Enter your name" {...register("name")}/>
+         <input type="name" placeholder="Enter your name" {...register("name")} />
          <p>{errors.name?.message}</p>
           <input type="email" placeholder="Enter your email" {...register("email")} />
           <p>{errors.email?.message}</p>

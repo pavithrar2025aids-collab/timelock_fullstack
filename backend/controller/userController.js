@@ -1,20 +1,21 @@
 const User = require("../models/user")
-
+const bcrypt=require("bcrypt")
 const loginUser = async(req, res) =>{
     try{
         const { email, password} = req.body;
         const user=await User.findOne({email});      
         if(!email){
-            return res.status(400).json({
-            success:false,
-            message: "No email exist"
+          return res.status(400).json({
+          success:false,
+          message: "No email exist"
             });
         }
-        if(!password){
-             return res.status(400).json({
-                success:false,
-                message: "Incorrect password"
-            });
+       const validpassword = await bcrypt.compare(password, user.password)
+        if(!validpassword){
+            return res.status(400).json({
+              success:false,
+               message:"Invalid password"
+            })
         }
             return res.status(200).json({
                 success: true,
@@ -23,49 +24,56 @@ const loginUser = async(req, res) =>{
                    id:user.id,
                    name:user.name,
                    email: user.email,
-                   password: user.password,
+                   password: user.password
                })
             })
         }
         catch(error){
-            console.log(response.data.user)
+            console.log(error.message)
         }
     }
     const registerUser = async(req, res) =>{
     try{
         const { name, email, password} = req.body
-        
-        if(!name || !email || !password ){
-            return res.status(400).json({
-                success:false,
-                message:"Every field required"
-            })
-        }
         const existinguser=await User.findOne({email})
         if(existinguser){
             return res.status(409).json({
                 success:false,
-                message:"User already exist"
+                message:"User already exist",
+                
             })
         }
+        const hashedpassword=await bcrypt.hash(password,10)
         const data = new User({
             name,
             email,
-            password,
+            password:hashedpassword
         })
         await data.save()
         res.status(200).json({
             success: true,
-            message: "Data stored successfully",
-            data: data
+            message: "Data stored successfully"
         })
     }
     catch(error){
-        res.status(500).json({
-            success: false,
-            message: "Registraiton failed",
-            data: error
+        if(error.name=== "ValidationError"){
+           return res.status(400).json({
+        success: false,
+        message: error.message
+        })
+    }
+       if(error.code === 11000){
+       return res.status(409).json({
+        success: false,
+        message: "Email exists already"
+     })
+    }
+     res.status(500).json({
+        success: false,
+        message: "Registraiton failed",
+        data: error.message
         })
     }
 }
+
 module.exports = { registerUser, loginUser };
