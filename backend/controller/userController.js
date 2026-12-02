@@ -50,6 +50,7 @@ const loginUser = async(req, res) =>{
             password:hashedpassword
         })
         await data.save()
+        console.log(data)
         res.status(200).json({
             success: true,
             message: "Data stored successfully"

@@ -11,4 +11,5 @@ app.use(express.json())
 app.use("/api/user",userRoutes)
 app.listen(5001,()=>{
     console.log("server is running on portal 5001")
+    console.log("tl backend is running")
 })
