@@ -8,6 +8,24 @@ dotenv.config()
 connectDB()
 const app =express()
 app.use(cors())
+const allowedorigins=[
+     "http://localhost:5173"
+]
+const corsOptions={
+    origin:function(origin,callback){
+        if(!origin){
+            return callhost(null,true)
+        }
+        if(allowedorigins.includes(origin)){
+            callback(null,true);
+        }else{
+            callback(new Error("Not allowed origin"))
+        }
+    },
+    methods:["GET","POST","PUT","DELETE","PATCH"],
+    allowedhead: ["Content type","Authorization"]
+}
+app.use(cors(corsOptions))
 app.use(express.json())
 app.use("/api/user",userRoutes)
 app.use(errormiddleware)
