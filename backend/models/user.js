@@ -16,6 +16,10 @@ const userSchema=new mongoose.Schema({
          type: String,
         required: [true, "Password is required"],
         minlength: [8, "Password must have 8 char"]
+    },
+    role:{
+        type:String,
+        default:"user"
     }
 })
 module.exports=mongoose.model("User",userSchema);

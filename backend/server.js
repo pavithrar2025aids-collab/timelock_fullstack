@@ -2,19 +2,21 @@ const express = require("express")
 const cors= require("cors")
 const connectDB=require("./config/db")
 const dotenv=require("dotenv")
-const userRoutes=require("./routes/userRoutes")
-const errormiddleware=require("./middleware/Errorhandlingmiddleware")
 dotenv.config()
 connectDB()
+const authRoutes = require("./routes/authRoutes")
+const userRoutes=require("./routes/userRoutes")
+const errormiddleware=require("./middleware/Errorhandlingmiddleware")
+const limiter=require("./middleware/ratelimitmiddleware")
 const app =express()
 app.use(cors())
 const allowedorigins=[
-     "http://localhost:5173"
+     "http://localhost:5174"
 ]
 const corsOptions={
     origin:function(origin,callback){
         if(!origin){
-            return callhost(null,true)
+            return callback(null,true)
         }
         if(allowedorigins.includes(origin)){
             callback(null,true);
@@ -23,12 +25,14 @@ const corsOptions={
         }
     },
     methods:["GET","POST","PUT","DELETE","PATCH"],
-    allowedhead: ["Content type","Authorization"]
+    allowedhead: ["Content-type","Authorization"]
 }
 app.use(cors(corsOptions))
 app.use(express.json())
-app.use("/api/user",userRoutes)
+app.use(limiter)
+app.use("/api/auth",authRoutes);
+app.use("/api/user",limiter,userRoutes);
 app.use(errormiddleware)
 app.listen(5001,()=>{
-    console.log("server running on portal 5001")
+    console.log("server is running on portal 5001")
 })

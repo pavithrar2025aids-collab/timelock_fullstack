@@ -1,4 +1,3 @@
-
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { registerschema } from "../components/formschema/registerschema";
@@ -11,12 +10,12 @@ function Register() {
     const onSubmit=async(data)=> {
       console.log(data)
     try{
-      const response=await API.post("/api/user/register", data);
+      console.log(data)
+      const response=await API.post("/api/auth/register", data);
+      console.log(response)
       if(response.data.success===true){
       alert("registration success")
       navigate("/login")
-      }else{
-        console.log(response)
       }
     }catch(error){
     console.log(error.response.data)
