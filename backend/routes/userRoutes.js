@@ -12,4 +12,4 @@ router.get("/getuserbyId",
     authmiddleware,
     getuserbyId
 )
-module.exports = router;
+module.exports =router;
