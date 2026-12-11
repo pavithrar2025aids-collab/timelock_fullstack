@@ -14,7 +14,7 @@ function Register() {
       const response=await API.post("/api/auth/register", data);
       console.log(response)
       if(response.data.success===true){
-      alert("registration success")
+      alert("Registration success")
       navigate("/")
       }
     }catch(error){

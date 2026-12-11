@@ -31,7 +31,7 @@ const authmiddleware=async(req,res,next)=>{
         if(error.name==="TokenExpiredError"||error.name ==="JsonWebTokenError"){
             return res.status(401).json({
                 success:false,
-                message:"invalid or expired token"
+                message:"Invalid or expired token"
             })
         }
         return res.status(500).json({

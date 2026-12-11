@@ -9,7 +9,7 @@ function UserDetails() {
          const token = localStorage.getItem("token")
          const response = await API.get("/api/user/getusers",{
         headers:{
-            Authorization:`Bearer ${token} `
+            Authorization:`Bearer ${token}`
      }
      });
       if(response.data.success===true){
